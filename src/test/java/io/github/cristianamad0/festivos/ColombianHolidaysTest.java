@@ -33,6 +33,37 @@ class ColombianHolidaysTest {
         dates(2026));
   }
 
+  /** Published 2027 calendar: 19 holidays, with two Monday holidays in a row on 5 and 12 July. */
+  @Test
+  void calendar2027() {
+    assertEquals(
+        List.of(
+            "2027-01-01", "2027-01-11", "2027-03-22", "2027-03-25", "2027-03-26", "2027-05-01",
+            "2027-05-10", "2027-05-31", "2027-06-07", "2027-07-05", "2027-07-12", "2027-07-20",
+            "2027-08-07", "2027-08-16", "2027-10-18", "2027-11-01", "2027-11-15", "2027-12-08",
+            "2027-12-25"),
+        dates(2027));
+    assertEquals(19, ColombianHolidays.of(2027).size());
+  }
+
+  @Test
+  void nextAndUpcomingHolidays() {
+    Holiday next = ColombianHolidays.nextHoliday(LocalDate.of(2026, 12, 26)).orElseThrow();
+    assertEquals(LocalDate.of(2027, 1, 1), next.date());
+    assertEquals("Año Nuevo", next.name());
+    // A holiday counts as "next" on its own day.
+    assertEquals(
+        LocalDate.of(2027, 1, 11),
+        ColombianHolidays.nextHoliday(LocalDate.of(2027, 1, 11)).orElseThrow().date());
+    assertEquals(
+        List.of("2026-12-08", "2026-12-25", "2027-01-01", "2027-01-11"),
+        ColombianHolidays.upcoming(LocalDate.of(2026, 12, 4), 4).stream()
+            .map(h -> h.date().toString())
+            .collect(Collectors.toList()));
+    assertTrue(ColombianHolidays.upcoming(LocalDate.of(2027, 1, 1), 0).isEmpty());
+    assertTrue(ColombianHolidays.nextHoliday(LocalDate.of(9999, 12, 26)).isEmpty());
+  }
+
   /** In 2025, San Pedro and Sagrado Corazón share 30 June, and 20 July is a Sunday. */
   @Test
   void calendar2025() {
@@ -96,6 +127,17 @@ class ColombianHolidaysTest {
     assertFalse(ColombianHolidays.isBusinessDay(LocalDate.of(2026, 3, 21)));
     assertTrue(
         ColombianHolidays.isBusinessDay(LocalDate.of(2026, 3, 21), EnumSet.of(DayOfWeek.SUNDAY)));
+  }
+
+  @Test
+  void businessDays2027() {
+    // Friday 19 March 2027: the weekend and Monday 22 (San José) are skipped.
+    assertEquals(
+        LocalDate.of(2027, 3, 23), ColombianHolidays.plusBusinessDays(LocalDate.of(2027, 3, 19), 1));
+    // March 2027 has 23 weekdays; 22, 25 and 26 are holidays.
+    assertEquals(
+        20,
+        ColombianHolidays.businessDaysBetween(LocalDate.of(2027, 3, 1), LocalDate.of(2027, 4, 1)));
   }
 
   @Test

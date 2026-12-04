@@ -29,8 +29,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * versions of this library when Congress adds or moves a holiday.
  *
  * <pre>{@code
- * ColombianHolidays.isHoliday(LocalDate.of(2026, 7, 13));        // true (Chiquinquirá)
- * ColombianHolidays.plusBusinessDays(LocalDate.of(2026, 3, 20), 1); // 2026-03-24
+ * ColombianHolidays.isHoliday(LocalDate.of(2027, 7, 12));          // true (Chiquinquirá)
+ * ColombianHolidays.plusBusinessDays(LocalDate.of(2027, 3, 19), 1); // 2027-03-23
  * }</pre>
  */
 public final class ColombianHolidays {
@@ -98,6 +98,45 @@ public final class ColombianHolidays {
   public static Optional<Holiday> holidayOn(LocalDate date) {
     List<Holiday> holidays = on(date);
     return holidays.isEmpty() ? Optional.empty() : Optional.of(holidays.get(0));
+  }
+
+  /**
+   * Returns the first holiday on or after a date, looking into the following years if needed.
+   *
+   * <pre>{@code
+   * ColombianHolidays.nextHoliday(LocalDate.of(2026, 12, 26)); // 2027-01-01 Año Nuevo
+   * }</pre>
+   *
+   * @param from the first date to consider
+   * @return the holiday, or empty after {@value #MAX_YEAR}
+   */
+  public static Optional<Holiday> nextHoliday(LocalDate from) {
+    List<Holiday> next = upcoming(from, 1);
+    return next.isEmpty() ? Optional.empty() : Optional.of(next.get(0));
+  }
+
+  /**
+   * Lists the next holidays on or after a date, looking into the following years if needed.
+   *
+   * @param from the first date to consider
+   * @param count how many holidays to return, zero or more
+   * @return up to {@code count} holidays in date order
+   */
+  public static List<Holiday> upcoming(LocalDate from, int count) {
+    Objects.requireNonNull(from, "from");
+    if (count < 0) {
+      throw new IllegalArgumentException("count must not be negative: " + count);
+    }
+    checkYear(from.getYear());
+    List<Holiday> result = new ArrayList<>();
+    for (int year = from.getYear(); year <= MAX_YEAR && result.size() < count; year++) {
+      for (Holiday holiday : of(year)) {
+        if (!holiday.date().isBefore(from) && result.size() < count) {
+          result.add(holiday);
+        }
+      }
+    }
+    return List.copyOf(result);
   }
 
   /**

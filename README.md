@@ -24,44 +24,52 @@ Gradle: `implementation("io.github.cristianamad0:festivos-colombia:0.1.0")`
 ## Uso
 
 ```java
-ColombianHolidays.isHoliday(LocalDate.of(2026, 7, 13));   // true
+ColombianHolidays.isHoliday(LocalDate.of(2027, 7, 12));   // true (Chiquinquirá)
 
-for (Holiday festivo : ColombianHolidays.of(2026)) {
+for (Holiday festivo : ColombianHolidays.of(2027)) {
   System.out.println(festivo.date() + " " + festivo.name()
       + (festivo.isMoved() ? " (trasladado del " + festivo.celebrationDate() + ")" : ""));
 }
 
+// Próximos festivos (cruza al año siguiente si hace falta)
+ColombianHolidays.nextHoliday(LocalDate.of(2026, 12, 26));   // 2027-01-01 Año Nuevo
+ColombianHolidays.upcoming(LocalDate.now(), 3);              // los 3 siguientes
+
 // Días hábiles (lunes a viernes, sin festivos)
-ColombianHolidays.plusBusinessDays(LocalDate.of(2026, 3, 20), 1);     // 2026-03-24 (el 23 es San José)
-ColombianHolidays.businessDaysBetween(LocalDate.of(2026, 3, 1), LocalDate.of(2026, 4, 1)); // 21
+ColombianHolidays.plusBusinessDays(LocalDate.of(2027, 3, 19), 1);   // 2027-03-23 (el 22 es San José)
+ColombianHolidays.businessDaysBetween(LocalDate.of(2027, 3, 1), LocalDate.of(2027, 4, 1)); // 20
 
 // Negocio que también trabaja los sábados
 ColombianHolidays.isBusinessDay(fecha, EnumSet.of(DayOfWeek.SUNDAY));
 ```
 
-## Festivos de 2026
+## Festivos de 2027
 
-| Fecha | Festivo |
-| --- | --- |
-| 1 ene | Año Nuevo |
-| 12 ene | Día de los Reyes Magos |
-| 23 mar | Día de San José |
-| 2 abr | Jueves Santo |
-| 3 abr | Viernes Santo |
-| 1 may | Día del Trabajo |
-| 18 may | Ascensión del Señor |
-| 8 jun | Corpus Christi |
-| 15 jun | Sagrado Corazón de Jesús |
-| 29 jun | San Pedro y San Pablo |
-| 13 jul | Nuestra Señora del Rosario de Chiquinquirá |
-| 20 jul | Día de la Independencia |
-| 7 ago | Batalla de Boyacá |
-| 17 ago | Asunción de la Virgen |
-| 12 oct | Día de la Raza |
-| 2 nov | Día de Todos los Santos |
-| 16 nov | Independencia de Cartagena |
-| 8 dic | Día de la Inmaculada Concepción |
-| 25 dic | Navidad |
+19 festivos, 11 de ellos en lunes. Julio tiene dos puentes seguidos (5 y 12).
+
+| Fecha | Día | Festivo |
+| --- | --- | --- |
+| 1 ene | viernes | Año Nuevo |
+| 11 ene | lunes | Día de los Reyes Magos |
+| 22 mar | lunes | Día de San José |
+| 25 mar | jueves | Jueves Santo |
+| 26 mar | viernes | Viernes Santo |
+| 1 may | sábado | Día del Trabajo |
+| 10 may | lunes | Ascensión del Señor |
+| 31 may | lunes | Corpus Christi |
+| 7 jun | lunes | Sagrado Corazón de Jesús |
+| 5 jul | lunes | San Pedro y San Pablo |
+| 12 jul | lunes | Nuestra Señora del Rosario de Chiquinquirá |
+| 20 jul | martes | Día de la Independencia |
+| 7 ago | sábado | Batalla de Boyacá |
+| 16 ago | lunes | Asunción de la Virgen |
+| 18 oct | lunes | Día de la Raza |
+| 1 nov | lunes | Día de Todos los Santos |
+| 15 nov | lunes | Independencia de Cartagena |
+| 8 dic | miércoles | Día de la Inmaculada Concepción |
+| 25 dic | sábado | Navidad |
+
+Las pruebas comparan la librería con los calendarios publicados de 2025, 2026 y 2027.
 
 ## Detalles
 
