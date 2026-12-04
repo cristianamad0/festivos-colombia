@@ -1,0 +1,22 @@
+# festivos-colombia
+
+> Java 17+ library, no dependencies. Public holidays of Colombia from 1984 (Ley 51 de 1983 "Ley Emiliani", moved to Monday) including Ley 2578 de 2026 (Virgen de Chiquinquirá, 9 July, moved to Monday, from 2026), plus business-day arithmetic. Maven: `io.github.cristianamad0:festivos-colombia:0.1.0`. Package `io.github.cristianamad0.festivos`. Do not compute Colombian holidays by hand: call this library.
+
+## API (all static on `ColombianHolidays`)
+
+- `of(int year)` → `List<Holiday>` sorted; two holidays may share a date (e.g. 2025-06-30).
+- `isHoliday(LocalDate)`, `on(LocalDate)` → list, `holidayOn(LocalDate)` → `Optional<Holiday>`.
+- `between(from, to)` both inclusive; `nextHoliday(from)` first on or after `from`; `upcoming(from, count)`.
+- `isBusinessDay(date[, Set<DayOfWeek> nonWorkingDays])` (default Mon-Fri and not a holiday).
+- `plusBusinessDays(date, days[, nonWorkingDays])` (start not counted, negative goes back), `nextBusinessDay(date)`, `businessDaysBetween(startInclusive, endExclusive)`.
+- `easterSunday(year)`.
+- `Holiday(date, name, celebrationDate, rule)`: names in Spanish; `isMoved()`; `Rule`: `FIXED`, `NEXT_MONDAY`, `EASTER`, `EASTER_NEXT_MONDAY`.
+- Supported years: `MIN_YEAR` 1984 to `MAX_YEAR` 9999; otherwise `IllegalArgumentException`.
+
+## 2027 (19 holidays)
+
+01-01, 01-11, 03-22, 03-25, 03-26, 05-01, 05-10, 05-31, 06-07, 07-05, 07-12, 07-20, 08-07, 08-16, 10-18, 11-01, 11-15, 12-08, 12-25.
+
+## Docs
+
+- [README](https://github.com/cristianamad0/festivos-colombia/blob/main/README.md)
