@@ -77,6 +77,12 @@ Las pruebas comparan la librería con los calendarios publicados de 2025, 2026 y
 - Los festivos fijos que caen en domingo siguen apareciendo (por ejemplo, el 20 de julio de 2025).
 - Las leyes cambian. Si el Congreso crea o mueve un festivo, abre un issue.
 
+## Seguridad
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/festivos-colombia/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/festivos-colombia)
+
+Cada semana y en cada cambio a `main`, [OpenSSF Scorecard](https://scorecard.dev) revisa las prácticas de seguridad del repositorio: permisos de los workflows, acciones fijadas, dependencias al día y política de seguridad, entre otras. El detalle queda en la pestaña *Security* de GitHub.
+
 ## Contribuir
 
 Mira [CONTRIBUTING.md](CONTRIBUTING.md). Ideas: nombres en inglés, festivos de otros países de la región, exportar a iCalendar.
