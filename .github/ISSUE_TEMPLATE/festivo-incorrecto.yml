@@ -1,0 +1,26 @@
+name: Festivo o día hábil incorrecto
+description: La librería da un resultado distinto al calendario oficial.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Versión de festivos-colombia
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: caso
+    attributes:
+      label: Qué llamaste y qué devolvió
+      description: El código o la fecha que usaste y el resultado que obtuviste.
+      render: java
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué debería devolver
+      description: El resultado correcto y, si puedes, la fuente (decreto, ley o calendario oficial).
+    validations:
+      required: true
