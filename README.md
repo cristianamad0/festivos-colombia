@@ -1,6 +1,6 @@
 # festivos-colombia
 
-[![CI](https://github.com/cristianamad0/festivos-colombia/actions/workflows/ci.yml/badge.svg)](https://github.com/cristianamad0/festivos-colombia/actions/workflows/ci.yml) [![Maven Central](https://img.shields.io/maven-central/v/io.github.cristianamad0/festivos-colombia)](https://central.sonatype.com/artifact/io.github.cristianamad0/festivos-colombia)
+[![CI](https://github.com/cristianamad0/festivos-colombia/actions/workflows/ci.yml/badge.svg)](https://github.com/cristianamad0/festivos-colombia/actions/workflows/ci.yml) [![Maven Central](https://img.shields.io/maven-central/v/io.github.cristianamad0/festivos-colombia)](https://central.sonatype.com/artifact/io.github.cristianamad0/festivos-colombia) [![Javadoc](https://www.javadoc.io/badge/io.github.cristianamad0/festivos-colombia.svg)](https://www.javadoc.io/doc/io.github.cristianamad0/festivos-colombia)
 
 Festivos de Colombia y cálculo de días hábiles para Java 17+, **sin dependencias**.
 
