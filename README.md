@@ -77,6 +77,23 @@ Las pruebas comparan la librería con los calendarios publicados de 2025, 2026 y
 - Los festivos fijos que caen en domingo siguen apareciendo (por ejemplo, el 20 de julio de 2025).
 - Las leyes cambian. Si el Congreso crea o mueve un festivo, abre un issue.
 
+## Promesas y cómo se comprueban
+
+Solo aparece aquí lo que una prueba o el build revisa. Las pruebas de propiedades generan miles de casos al azar con una semilla fija, así que si una falla, el mensaje trae el caso y se repite igual.
+
+| Promesa | Cómo se comprueba |
+| --- | --- |
+| Cada año tiene 18 festivos (Ley Emiliani), y 19 desde 2026 (Ley 2578 de 2026) | `PropiedadesTest`, en 5.000 años al azar entre 1984 y 2200; los calendarios de 2025, 2026 y 2027 se comparan además fecha por fecha en las pruebas de ejemplo. |
+| Los festivos salen ordenados, dentro de su año, y los trasladables caen en lunes | `PropiedadesTest`, en los mismos años. |
+| La Pascua cae en domingo, entre el 22 de marzo y el 25 de abril | `PropiedadesTest`. |
+| `isHoliday`, `holidayOn` y `on` responden lo mismo | `PropiedadesTest`, con fechas al azar. |
+| Sumar N días hábiles cae en un día hábil, y contar entre las dos fechas da N | `PropiedadesTest`, con fechas y cantidades al azar, también hacia atrás. |
+| Funciona en Java 17 y 21 | CI compila y corre todas las pruebas en ambas versiones en cada cambio. |
+| La cobertura no baja | JaCoCo mide líneas y ramas cubiertas; el build falla si quedan por debajo del piso fijado en `pom.xml`. La cifra de cada ejecución aparece en el resumen del job de CI. |
+| Los casos conocidos dan el resultado esperado | 12 pruebas de ejemplo con valores escritos a mano. |
+
+No cubren: festivos que creen leyes futuras; para esos hay que actualizar la librería.
+
 ## Seguridad
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/festivos-colombia/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/festivos-colombia)
@@ -98,3 +115,5 @@ Mira [CONTRIBUTING.md](CONTRIBUTING.md). Ideas: nombres en inglés, festivos de 
 ## English
 
 Public holidays of Colombia for Java 17+, with no dependencies: every holiday since 1984 under the Ley Emiliani (moved to Monday), including the new 9 July holiday created by Ley 2578 de 2026, plus business-day arithmetic.
+
+What is tested: property-based tests over thousands of random inputs (fixed seed, so any failure can be replayed), plus example tests; CI on Java 17 and 21; a JaCoCo line and branch coverage floor that fails the build if coverage drops. Details in the Spanish table above.
